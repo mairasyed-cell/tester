@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Number</title>
+</head>
+<body>
+
+<script>
+    let num = Math.floor(Math.random() * 100) + 1;
+    let score = 100;
+    let input;
+
+    while (score != 0) {
+
+        input = Number(prompt("Guess the number (1-100):"));
+        score--;
+
+        if (input === num) {
+            alert(`Winner! Your score is ${score}`);
+            break;
+        } 
+        else if (input > num) {
+            alert("Too high! Try again.");
+        } 
+        else if (input < num) {
+            alert("Too low! Try again.");
+        } 
+        else {
+            alert("Invalid input!");
+        }
+    }
+
+    if (score === 0) {
+        alert(`Game Over! Number was ${num}`);
+    }
+</script>
+
+</body>
+</html>
